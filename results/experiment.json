@@ -53,6 +53,50 @@
   }
  ],
  "followerCompletion": 1,
+ "mirrorCheck": {
+  "ownTeacherRankedFirst": 21,
+  "n": 24,
+  "meanOwn": 87.25,
+  "meanOther": 69.14583333333333
+ },
+ "failures": {
+  "careful": [
+   {
+    "stuck": 0,
+    "timeout": 0,
+    "n": 64
+   },
+   {
+    "stuck": 0,
+    "timeout": 0,
+    "n": 64
+   }
+  ],
+  "hothead": [
+   {
+    "stuck": 29,
+    "timeout": 0,
+    "n": 64
+   },
+   {
+    "stuck": 23,
+    "timeout": 0,
+    "n": 64
+   }
+  ],
+  "sloppy": [
+   {
+    "stuck": 12,
+    "timeout": 0,
+    "n": 64
+   },
+   {
+    "stuck": 24,
+    "timeout": 0,
+    "n": 64
+   }
+  ]
+ },
  "identification": {
   "accuracy": 0.7916666666666666,
   "hit": 19,
@@ -89,7 +133,7 @@
   "noReplaceSpeed": 133.232054315953,
   "meanRetrains": 13,
   "meanFrames": 399.375,
-  "meanRetrainMs": 78,
+  "meanRetrainMs": 91.25,
   "perSeed": [
    {
     "seed": 1,
@@ -105,7 +149,7 @@
     "frames": 397,
     "wheelSeconds": 20,
     "retrains": 14,
-    "retrainMs": 57
+    "retrainMs": 67
    },
    {
     "seed": 2,
@@ -121,7 +165,7 @@
     "frames": 400,
     "wheelSeconds": 20,
     "retrains": 13,
-    "retrainMs": 92
+    "retrainMs": 109
    },
    {
     "seed": 3,
@@ -137,7 +181,7 @@
     "frames": 399,
     "wheelSeconds": 20,
     "retrains": 13,
-    "retrainMs": 77
+    "retrainMs": 89
    },
    {
     "seed": 4,
@@ -153,7 +197,7 @@
     "frames": 399,
     "wheelSeconds": 20,
     "retrains": 13,
-    "retrainMs": 75
+    "retrainMs": 91
    },
    {
     "seed": 5,
@@ -169,7 +213,7 @@
     "frames": 401,
     "wheelSeconds": 20,
     "retrains": 12,
-    "retrainMs": 91
+    "retrainMs": 107
    },
    {
     "seed": 6,
@@ -185,7 +229,7 @@
     "frames": 400,
     "wheelSeconds": 20,
     "retrains": 13,
-    "retrainMs": 92
+    "retrainMs": 106
    },
    {
     "seed": 7,
@@ -201,7 +245,7 @@
     "frames": 398,
     "wheelSeconds": 20,
     "retrains": 12,
-    "retrainMs": 76
+    "retrainMs": 88
    },
    {
     "seed": 8,
@@ -217,13 +261,13 @@
     "frames": 401,
     "wheelSeconds": 20,
     "retrains": 14,
-    "retrainMs": 64
+    "retrainMs": 73
    }
   ]
  },
  "trainMs": {
-  "median": 331.0794579999965,
-  "max": 346.081167,
+  "median": 375.68070799999987,
+  "max": 421.7505829999991,
   "runtime": "node v24.18.0"
  },
  "rows": [
@@ -232,14 +276,16 @@
    "persona": "careful",
    "demoFrames": 601,
    "finalLoss": 0.1519,
-   "trainMs": 346,
+   "trainMs": 417,
    "teacher": {
     "completion": 1,
     "done": 8,
     "n": 8,
     "meanSpeed": 116.00315680303873,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 6.614659292090329
+    "steerFlipsPerSec": 6.614659292090329,
+    "stuck": 0,
+    "timeout": 0
    },
    "clone": {
     "completion": 1,
@@ -247,7 +293,9 @@
     "n": 8,
     "meanSpeed": 110.27950386224627,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 0
+    "steerFlipsPerSec": 0,
+    "stuck": 0,
+    "timeout": 0
    }
   },
   {
@@ -255,14 +303,16 @@
    "persona": "hothead",
    "demoFrames": 143,
    "finalLoss": 0.4326,
-   "trainMs": 82,
+   "trainMs": 95,
    "teacher": {
     "completion": 0.5,
     "done": 4,
     "n": 8,
     "meanSpeed": 168.61011052218566,
     "hardHitsPerRoute": 0.625,
-    "steerFlipsPerSec": 7.321819544132138
+    "steerFlipsPerSec": 7.321819544132138,
+    "stuck": 4,
+    "timeout": 0
    },
    "clone": {
     "completion": 0,
@@ -270,7 +320,9 @@
     "n": 8,
     "meanSpeed": 77.18448498952993,
     "hardHitsPerRoute": 0.375,
-    "steerFlipsPerSec": 0.18977036711575634
+    "steerFlipsPerSec": 0.18977036711575634,
+    "stuck": 8,
+    "timeout": 0
    }
   },
   {
@@ -278,14 +330,16 @@
    "persona": "sloppy",
    "demoFrames": 601,
    "finalLoss": 0.3958,
-   "trainMs": 324,
+   "trainMs": 393,
    "teacher": {
     "completion": 0.625,
     "done": 5,
     "n": 8,
     "meanSpeed": 136.4826333659878,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 6.963942817588348
+    "steerFlipsPerSec": 6.963942817588348,
+    "stuck": 3,
+    "timeout": 0
    },
    "clone": {
     "completion": 0.125,
@@ -293,7 +347,9 @@
     "n": 8,
     "meanSpeed": 106.69458921627513,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 0.04993824597168882
+    "steerFlipsPerSec": 0.04993824597168882,
+    "stuck": 7,
+    "timeout": 0
    }
   },
   {
@@ -301,14 +357,16 @@
    "persona": "careful",
    "demoFrames": 601,
    "finalLoss": 0.1682,
-   "trainMs": 335,
+   "trainMs": 381,
    "teacher": {
     "completion": 1,
     "done": 8,
     "n": 8,
     "meanSpeed": 114.56997800735046,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 7.195333924746341
+    "steerFlipsPerSec": 7.195333924746341,
+    "stuck": 0,
+    "timeout": 0
    },
    "clone": {
     "completion": 1,
@@ -316,7 +374,9 @@
     "n": 8,
     "meanSpeed": 113.78680329829925,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 0
+    "steerFlipsPerSec": 0,
+    "stuck": 0,
+    "timeout": 0
    }
   },
   {
@@ -324,14 +384,16 @@
    "persona": "hothead",
    "demoFrames": 599,
    "finalLoss": 0.4524,
-   "trainMs": 328,
+   "trainMs": 386,
    "teacher": {
     "completion": 0.5,
     "done": 4,
     "n": 8,
     "meanSpeed": 155.70551521797117,
     "hardHitsPerRoute": 0.5,
-    "steerFlipsPerSec": 7.422197973966363
+    "steerFlipsPerSec": 7.422197973966363,
+    "stuck": 4,
+    "timeout": 0
    },
    "clone": {
     "completion": 0.875,
@@ -339,7 +401,9 @@
     "n": 8,
     "meanSpeed": 207.2941639616312,
     "hardHitsPerRoute": 1.375,
-    "steerFlipsPerSec": 0.03453790662855551
+    "steerFlipsPerSec": 0.03453790662855551,
+    "stuck": 1,
+    "timeout": 0
    }
   },
   {
@@ -347,14 +411,16 @@
    "persona": "sloppy",
    "demoFrames": 601,
    "finalLoss": 0.3879,
-   "trainMs": 337,
+   "trainMs": 374,
    "teacher": {
     "completion": 0.75,
     "done": 6,
     "n": 8,
     "meanSpeed": 137.75514887303174,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 6.561145374705176
+    "steerFlipsPerSec": 6.561145374705176,
+    "stuck": 2,
+    "timeout": 0
    },
    "clone": {
     "completion": 1,
@@ -362,7 +428,9 @@
     "n": 8,
     "meanSpeed": 135.70293725072997,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 0
+    "steerFlipsPerSec": 0,
+    "stuck": 0,
+    "timeout": 0
    }
   },
   {
@@ -370,14 +438,16 @@
    "persona": "careful",
    "demoFrames": 601,
    "finalLoss": 0.1713,
-   "trainMs": 338,
+   "trainMs": 376,
    "teacher": {
     "completion": 1,
     "done": 8,
     "n": 8,
     "meanSpeed": 110.11469105522501,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 8.097473891745098
+    "steerFlipsPerSec": 8.097473891745098,
+    "stuck": 0,
+    "timeout": 0
    },
    "clone": {
     "completion": 1,
@@ -385,7 +455,9 @@
     "n": 8,
     "meanSpeed": 91.39322582515123,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 0
+    "steerFlipsPerSec": 0,
+    "stuck": 0,
+    "timeout": 0
    }
   },
   {
@@ -393,14 +465,16 @@
    "persona": "hothead",
    "demoFrames": 433,
    "finalLoss": 0.3661,
-   "trainMs": 244,
+   "trainMs": 272,
    "teacher": {
     "completion": 0.375,
     "done": 3,
     "n": 8,
     "meanSpeed": 145.34793514492827,
     "hardHitsPerRoute": 0.5,
-    "steerFlipsPerSec": 6.739783358762308
+    "steerFlipsPerSec": 6.739783358762308,
+    "stuck": 5,
+    "timeout": 0
    },
    "clone": {
     "completion": 0.875,
@@ -408,7 +482,9 @@
     "n": 8,
     "meanSpeed": 214.10884393017457,
     "hardHitsPerRoute": 1.25,
-    "steerFlipsPerSec": 0
+    "steerFlipsPerSec": 0,
+    "stuck": 1,
+    "timeout": 0
    }
   },
   {
@@ -416,14 +492,16 @@
    "persona": "sloppy",
    "demoFrames": 601,
    "finalLoss": 0.3489,
-   "trainMs": 337,
+   "trainMs": 361,
    "teacher": {
     "completion": 0.75,
     "done": 6,
     "n": 8,
     "meanSpeed": 136.25333950436857,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 7.210765407920842
+    "steerFlipsPerSec": 7.210765407920842,
+    "stuck": 2,
+    "timeout": 0
    },
    "clone": {
     "completion": 1,
@@ -431,7 +509,9 @@
     "n": 8,
     "meanSpeed": 152.24856884696294,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 0
+    "steerFlipsPerSec": 0,
+    "stuck": 0,
+    "timeout": 0
    }
   },
   {
@@ -439,14 +519,16 @@
    "persona": "careful",
    "demoFrames": 601,
    "finalLoss": 0.1592,
-   "trainMs": 332,
+   "trainMs": 422,
    "teacher": {
     "completion": 1,
     "done": 8,
     "n": 8,
     "meanSpeed": 114.01508256780603,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 7.298480986950732
+    "steerFlipsPerSec": 7.298480986950732,
+    "stuck": 0,
+    "timeout": 0
    },
    "clone": {
     "completion": 1,
@@ -454,7 +536,9 @@
     "n": 8,
     "meanSpeed": 124.7183742356172,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 0
+    "steerFlipsPerSec": 0,
+    "stuck": 0,
+    "timeout": 0
    }
   },
   {
@@ -462,14 +546,16 @@
    "persona": "hothead",
    "demoFrames": 419,
    "finalLoss": 0.3882,
-   "trainMs": 237,
+   "trainMs": 274,
    "teacher": {
     "completion": 0.5,
     "done": 4,
     "n": 8,
     "meanSpeed": 147.7224200090997,
     "hardHitsPerRoute": 0.375,
-    "steerFlipsPerSec": 6.9459927506728
+    "steerFlipsPerSec": 6.9459927506728,
+    "stuck": 4,
+    "timeout": 0
    },
    "clone": {
     "completion": 1,
@@ -477,7 +563,9 @@
     "n": 8,
     "meanSpeed": 210.81152195433015,
     "hardHitsPerRoute": 0.75,
-    "steerFlipsPerSec": 0.22196162089122637
+    "steerFlipsPerSec": 0.22196162089122637,
+    "stuck": 0,
+    "timeout": 0
    }
   },
   {
@@ -485,14 +573,16 @@
    "persona": "sloppy",
    "demoFrames": 601,
    "finalLoss": 0.3901,
-   "trainMs": 335,
+   "trainMs": 390,
    "teacher": {
     "completion": 0.875,
     "done": 7,
     "n": 8,
     "meanSpeed": 142.7752064944949,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 6.877142400729683
+    "steerFlipsPerSec": 6.877142400729683,
+    "stuck": 1,
+    "timeout": 0
    },
    "clone": {
     "completion": 1,
@@ -500,7 +590,9 @@
     "n": 8,
     "meanSpeed": 165.64433629768848,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 0.18922771672793734
+    "steerFlipsPerSec": 0.18922771672793734,
+    "stuck": 0,
+    "timeout": 0
    }
   },
   {
@@ -508,14 +600,16 @@
    "persona": "careful",
    "demoFrames": 601,
    "finalLoss": 0.1758,
-   "trainMs": 330,
+   "trainMs": 390,
    "teacher": {
     "completion": 1,
     "done": 8,
     "n": 8,
     "meanSpeed": 113.90738195593468,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 7.3242464736126
+    "steerFlipsPerSec": 7.3242464736126,
+    "stuck": 0,
+    "timeout": 0
    },
    "clone": {
     "completion": 1,
@@ -523,7 +617,9 @@
     "n": 8,
     "meanSpeed": 107.96603457716168,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 0
+    "steerFlipsPerSec": 0,
+    "stuck": 0,
+    "timeout": 0
    }
   },
   {
@@ -531,14 +627,16 @@
    "persona": "hothead",
    "demoFrames": 601,
    "finalLoss": 0.3519,
-   "trainMs": 337,
+   "trainMs": 380,
    "teacher": {
     "completion": 0.625,
     "done": 5,
     "n": 8,
     "meanSpeed": 176.95611020610176,
     "hardHitsPerRoute": 0.625,
-    "steerFlipsPerSec": 7.846623769091325
+    "steerFlipsPerSec": 7.846623769091325,
+    "stuck": 3,
+    "timeout": 0
    },
    "clone": {
     "completion": 0.875,
@@ -546,7 +644,9 @@
     "n": 8,
     "meanSpeed": 196.84733347642373,
     "hardHitsPerRoute": 0.125,
-    "steerFlipsPerSec": 0.2171680500830869
+    "steerFlipsPerSec": 0.2171680500830869,
+    "stuck": 1,
+    "timeout": 0
    }
   },
   {
@@ -554,14 +654,16 @@
    "persona": "sloppy",
    "demoFrames": 345,
    "finalLoss": 0.4482,
-   "trainMs": 193,
+   "trainMs": 212,
    "teacher": {
     "completion": 0.875,
     "done": 7,
     "n": 8,
     "meanSpeed": 142.80338590886547,
     "hardHitsPerRoute": 0.125,
-    "steerFlipsPerSec": 7.2932053753533825
+    "steerFlipsPerSec": 7.2932053753533825,
+    "stuck": 1,
+    "timeout": 0
    },
    "clone": {
     "completion": 0.25,
@@ -569,7 +671,9 @@
     "n": 8,
     "meanSpeed": 107.52869360980065,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 0.30970130659642237
+    "steerFlipsPerSec": 0.30970130659642237,
+    "stuck": 6,
+    "timeout": 0
    }
   },
   {
@@ -577,14 +681,16 @@
    "persona": "careful",
    "demoFrames": 601,
    "finalLoss": 0.1572,
-   "trainMs": 341,
+   "trainMs": 372,
    "teacher": {
     "completion": 1,
     "done": 8,
     "n": 8,
     "meanSpeed": 114.91208619106838,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 7.003953890085997
+    "steerFlipsPerSec": 7.003953890085997,
+    "stuck": 0,
+    "timeout": 0
    },
    "clone": {
     "completion": 1,
@@ -592,7 +698,9 @@
     "n": 8,
     "meanSpeed": 129.92838983135104,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 0
+    "steerFlipsPerSec": 0,
+    "stuck": 0,
+    "timeout": 0
    }
   },
   {
@@ -600,14 +708,16 @@
    "persona": "hothead",
    "demoFrames": 601,
    "finalLoss": 0.3666,
-   "trainMs": 330,
+   "trainMs": 402,
    "teacher": {
     "completion": 0.75,
     "done": 6,
     "n": 8,
     "meanSpeed": 172.22100395914242,
     "hardHitsPerRoute": 0.375,
-    "steerFlipsPerSec": 7.367011664661412
+    "steerFlipsPerSec": 7.367011664661412,
+    "stuck": 2,
+    "timeout": 0
    },
    "clone": {
     "completion": 0.5,
@@ -615,7 +725,9 @@
     "n": 8,
     "meanSpeed": 161.1282574130202,
     "hardHitsPerRoute": 2.25,
-    "steerFlipsPerSec": 0.2005753735279977
+    "steerFlipsPerSec": 0.2005753735279977,
+    "stuck": 4,
+    "timeout": 0
    }
   },
   {
@@ -623,14 +735,16 @@
    "persona": "sloppy",
    "demoFrames": 601,
    "finalLoss": 0.4054,
-   "trainMs": 345,
+   "trainMs": 385,
    "teacher": {
     "completion": 0.875,
     "done": 7,
     "n": 8,
     "meanSpeed": 149.2736322293197,
     "hardHitsPerRoute": 0.125,
-    "steerFlipsPerSec": 7.255535292348322
+    "steerFlipsPerSec": 7.255535292348322,
+    "stuck": 1,
+    "timeout": 0
    },
    "clone": {
     "completion": 0.625,
@@ -638,7 +752,9 @@
     "n": 8,
     "meanSpeed": 141.31732318914317,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 0
+    "steerFlipsPerSec": 0,
+    "stuck": 3,
+    "timeout": 0
    }
   },
   {
@@ -646,14 +762,16 @@
    "persona": "careful",
    "demoFrames": 601,
    "finalLoss": 0.1686,
-   "trainMs": 339,
+   "trainMs": 367,
    "teacher": {
     "completion": 1,
     "done": 8,
     "n": 8,
     "meanSpeed": 116.66240017482329,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 6.627768899551897
+    "steerFlipsPerSec": 6.627768899551897,
+    "stuck": 0,
+    "timeout": 0
    },
    "clone": {
     "completion": 1,
@@ -661,7 +779,9 @@
     "n": 8,
     "meanSpeed": 110.51077690276145,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 0
+    "steerFlipsPerSec": 0,
+    "stuck": 0,
+    "timeout": 0
    }
   },
   {
@@ -669,14 +789,16 @@
    "persona": "hothead",
    "demoFrames": 407,
    "finalLoss": 0.3933,
-   "trainMs": 229,
+   "trainMs": 244,
    "teacher": {
     "completion": 0.625,
     "done": 5,
     "n": 8,
     "meanSpeed": 177.1398835589658,
     "hardHitsPerRoute": 0.125,
-    "steerFlipsPerSec": 7.657936873684253
+    "steerFlipsPerSec": 7.657936873684253,
+    "stuck": 3,
+    "timeout": 0
    },
    "clone": {
     "completion": 1,
@@ -684,7 +806,9 @@
     "n": 8,
     "meanSpeed": 222.4908074556991,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 0.0762148536742422
+    "steerFlipsPerSec": 0.0762148536742422,
+    "stuck": 0,
+    "timeout": 0
    }
   },
   {
@@ -692,14 +816,16 @@
    "persona": "sloppy",
    "demoFrames": 601,
    "finalLoss": 0.3675,
-   "trainMs": 331,
+   "trainMs": 353,
    "teacher": {
     "completion": 0.875,
     "done": 7,
     "n": 8,
     "meanSpeed": 155.591218760444,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 7.504556107541868
+    "steerFlipsPerSec": 7.504556107541868,
+    "stuck": 1,
+    "timeout": 0
    },
    "clone": {
     "completion": 1,
@@ -707,7 +833,9 @@
     "n": 8,
     "meanSpeed": 162.83240398514806,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 0.03358729966002842
+    "steerFlipsPerSec": 0.03358729966002842,
+    "stuck": 0,
+    "timeout": 0
    }
   },
   {
@@ -715,14 +843,16 @@
    "persona": "careful",
    "demoFrames": 601,
    "finalLoss": 0.1734,
-   "trainMs": 330,
+   "trainMs": 377,
    "teacher": {
     "completion": 1,
     "done": 8,
     "n": 8,
     "meanSpeed": 112.26501817994887,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 8.014225592983431
+    "steerFlipsPerSec": 8.014225592983431,
+    "stuck": 0,
+    "timeout": 0
    },
    "clone": {
     "completion": 1,
@@ -730,7 +860,9 @@
     "n": 8,
     "meanSpeed": 127.95455126322443,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 0
+    "steerFlipsPerSec": 0,
+    "stuck": 0,
+    "timeout": 0
    }
   },
   {
@@ -738,14 +870,16 @@
    "persona": "hothead",
    "demoFrames": 197,
    "finalLoss": 0.4686,
-   "trainMs": 106,
+   "trainMs": 133,
    "teacher": {
     "completion": 0.5,
     "done": 4,
     "n": 8,
     "meanSpeed": 171.14511974013828,
     "hardHitsPerRoute": 0.375,
-    "steerFlipsPerSec": 8.024434969246892
+    "steerFlipsPerSec": 8.024434969246892,
+    "stuck": 4,
+    "timeout": 0
    },
    "clone": {
     "completion": 0,
@@ -753,7 +887,9 @@
     "n": 8,
     "meanSpeed": 61.11730403374469,
     "hardHitsPerRoute": 1,
-    "steerFlipsPerSec": 0.020804438280166128
+    "steerFlipsPerSec": 0.020804438280166128,
+    "stuck": 8,
+    "timeout": 0
    }
   },
   {
@@ -761,14 +897,16 @@
    "persona": "sloppy",
    "demoFrames": 213,
    "finalLoss": 0.393,
-   "trainMs": 122,
+   "trainMs": 135,
    "teacher": {
     "completion": 0.875,
     "done": 7,
     "n": 8,
     "meanSpeed": 150.43028216514165,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 7.652239691710172
+    "steerFlipsPerSec": 7.652239691710172,
+    "stuck": 1,
+    "timeout": 0
    },
    "clone": {
     "completion": 0,
@@ -776,7 +914,9 @@
     "n": 8,
     "meanSpeed": 69.91831189555587,
     "hardHitsPerRoute": 0,
-    "steerFlipsPerSec": 0.45929748335719306
+    "steerFlipsPerSec": 0.45929748335719306,
+    "stuck": 8,
+    "timeout": 0
    }
   }
  ]

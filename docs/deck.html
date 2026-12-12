@@ -63,7 +63,7 @@
       <li>If you clip corners in the audition, all four clones clip corners. A busted clone usually shows one of your own habits.</li>
       <li>Press 1–4 and steer to take a clone out of trouble. When you let go, the whole crew retrains on those seconds while the heist keeps running, so the other three change too.</li>
       <li>The crew carries over: each run adds a cop and the payout grows. It is saved in the browser; C on the title screen brings it back.</li>
-      <li>Five runs in a row, 24 scripted crews: hands-off crews deliver about 2.0 of 4 cars at every heat. Crews whose wheel is grabbed start lower (1.8) and deliver 2.1–2.5 in runs 3–5. <span class="mono" style="font-size:15px">npm run runs</span></li>
+      <li>Measured with scripted stand-in drivers, not people (slide 5). Five runs in a row, 24 crews: hands-off crews deliver about 2.0 of 4 cars at every heat. Crews whose wheel is grabbed start lower (1.8) and deliver 2.1–2.5 in runs 3–5. <span class="mono" style="font-size:15px">npm run runs</span></li>
     </ul>
     <div style="flex:1"><img class="shot" src="../results/shots/6_heist_grab.png"><div class="cap mg">heist, heat 2 · keyboard or gamepad</div></div>
   </div>
@@ -84,7 +84,7 @@
       <table>
         <tr><th>Technique</th><th>Why it is there</th></tr>
         <tr><td class="mg">Behaviour cloning</td><td>learns steer and gas from your 30-second lap</td></tr>
-        <tr><td class="cy">Mirror augmentation</td><td>a lap with only left turns still teaches right turns</td></tr>
+        <tr><td class="cy">Left–right flip</td><td>every frame is also stored flipped, so a lap with only left turns still teaches right turns</td></tr>
         <tr><td class="ye">DAgger-style corrections</td><td>your wheel-grabs label the states the clone itself reached</td></tr>
         <tr><td class="gr">Habit replacement</td><td>a correction deletes the nearest old audition frame, so a new "brake" is not averaged with an old "floor it"</td></tr>
       </table>
@@ -103,8 +103,9 @@
     <tr><td>Sloppy</td><td class="n">81%</td><td class="n">63%</td><td class="n">144</td><td class="n">130</td><td class="n">0.03</td><td class="n">0.00</td></tr>
   </table>
   <div class="row" style="margin-top:26px">
-    <div class="card" style="flex:1"><div class="big cy">19/24</div><p style="font-size:18px">clones sit closest to their own teacher by speed, crash rate and steering (79%; chance 33%)</p></div>
-    <div class="card" style="flex:1.6"><p style="font-size:18px;margin:0">8 seeds × 8 routes per player, on a city the clone never saw. Keyboard-style on/off inputs. A hand-tuned waypoint follower finishes 100%, but it drives the same way for everyone: it proves the routes are drivable and copies nobody. <span class="mono">npm run experiment</span> reproduces every number.</p></div>
+    <div class="card" style="flex:1"><div class="big cy">19/24</div><p style="font-size:17px">clones sit closest to their own teacher by speed, crash rate and steering (chance 8/24)</p></div>
+    <div class="card" style="flex:1"><div class="big gr">21/24</div><p style="font-size:17px">the on-screen style match puts the clone's own teacher first: 87% vs 69% for the other drivers</p></div>
+    <div class="card" style="flex:1.5"><p style="font-size:16px;margin:0">8 seeds × 8 routes per player on a city the clone never saw. Every unfinished route ended wedged against a wall, none timed out: the Hothead clone crashes harder but slides free more often (wedged 23 vs 29 of 64); the Sloppy clone creeps into walls (24 vs 12). A waypoint follower finishes 100% and copies nobody. <span class="mono">npm run experiment</span></p></div>
   </div>
 </section>
 
@@ -126,7 +127,7 @@
     <tr><th>Tool / model</th><th>What it did</th></tr>
     <tr><td class="mg">Claude Code (Claude Opus 5.5)</td><td>wrote the simulation, network, training loop, renderer, synth audio, tests, experiment and docs with the developer</td></tr>
     <tr><td class="cy">Claude Fable</td><td>generated six game concepts; Copycat Crew was one of them</td></tr>
-    <tr><td class="ye">Claude Opus 5.5 (blind)</td><td>scored the six concepts for novelty, fun and AI visibility; Copycat Crew ranked first (novelty 9/10, AI visibility 10/10)</td></tr>
+    <tr><td class="ye">Claude Opus 5.5 (blind)</td><td>scored the six concepts for novelty, fun and AI visibility; Copycat Crew ranked first (this picked the idea, it does not prove the game)</td></tr>
     <tr><td>Scripted bots + headless Chrome</td><td>played the game for the tests, the measurements and the demo video capture</td></tr>
   </table>
   <p style="margin-top:22px">Everything in the game, art and sound included, is drawn or synthesised by code; the cover is a game screenshot. There are no image or audio files in the game.</p>
@@ -150,17 +151,21 @@
 
 <section class="s">
   <div class="k">Architecture and code</div>
-  <h1>Logic never touches the DOM</h1>
+  <h1>One step function runs the game, the tests and the experiment</h1>
   <div class="row">
-    <div class="card mono" style="flex:1.2;font-size:16px;line-height:1.75">
-      <span class="cy">game.js</span> state machine — key state in, game state out<br>
-      <span class="mg">clone.js</span> crew brain · <span class="mg">mlp.js</span> backprop + Adam<br>
-      <span class="ye">sensors.js</span> 16 features · <span class="ye">car.js</span> one physics model<br>
-      city.js · police.js · rng.js<br>
-      <span class="gr">render.js</span> Canvas 2D · <span class="gr">audio.js</span> WebAudio synth<br>
-      main.js — keys → fixed step → draw, crew save<br>
-      tests/ · eval/experiment.mjs · tools/browser_check.mjs
-    </div>
+    <div class="card" style="flex:1.2"><p style="font-size:15px;margin:0 0 8px;color:#a99fc9">src/clone.js, habit replacement, simplified (the 83% vs 92% ablation)</p>
+<pre class="mono" style="font-size:13.5px;line-height:1.5;margin:0;white-space:pre">if (source.startsWith('fix')) {
+  let best = -1, bd = REPLACE_RADIUS ** 2;
+  for (let i = 0; i &lt; brain.data.length; i++) {
+    const d = brain.data[i];
+    if (!d.source.startsWith('demo')) continue;
+    const s = sqDist(d.x, x);      // feature space
+    if (s &lt; bd) { bd = s; best = i; }
+  }
+  if (best &gt;= 0) brain.data.splice(best, 1);
+}
+brain.data.push({ x, y, source });</pre>
+<p class="mono" style="font-size:14px;margin:10px 0 0;color:#5dffa0">$ npm test  →  ℹ tests 12 · ℹ pass 12 · ℹ fail 0</p></div>
     <div style="flex:1">
       <p>The browser, the tests and the experiment all call the same <span class="mono cy">step(game, keys)</span>, so the numbers measure the game people play.</p>
       <pre class="mono" style="font-size:14px;background:#0d0a1a;padding:12px;border-radius:8px;margin:0 0 14px">// src/main.js, the browser loop (simplified)

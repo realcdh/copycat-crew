@@ -126,9 +126,14 @@ export function mirrorCheck(g) {
   const c = driveRoute(g.city, g.route, (car, tr, cops, f) => act(g.brain, f), { maxT: T, stuckT: T + 1 });
   const you = { avgSpeed: h.avgSpeed, topSpeed: h.topSpeed, covered: Math.round(100 * g.tracker.progress()), wallFrames: h.wallHits };
   const clone = { avgSpeed: Math.round(c.meanSpeed), topSpeed: Math.round(c.topSpeed), covered: Math.round(100 * c.progress), wallFrames: c.bumps };
+  return { you, clone, match: styleMatch(you, clone), seconds: +T.toFixed(1) };
+}
+
+// Style match shown after training: mean of three ratios, each 1 - |a - b| / max(a, b):
+// average speed, top speed and share of the route covered in the same seconds.
+export function styleMatch(you, clone) {
   const near = (a, b) => 1 - Math.abs(a - b) / Math.max(Math.abs(a), Math.abs(b), 1);
-  const match = Math.round(100 * (near(you.avgSpeed, clone.avgSpeed) + near(you.topSpeed, clone.topSpeed) + near(you.covered, clone.covered)) / 3);
-  return { you, clone, match, seconds: +T.toFixed(1) };
+  return Math.round(100 * (near(you.avgSpeed, clone.avgSpeed) + near(you.topSpeed, clone.topSpeed) + near(you.covered, clone.covered)) / 3);
 }
 
 export function habits(s, car) {

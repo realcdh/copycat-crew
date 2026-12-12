@@ -13,6 +13,7 @@ import { makeBrain, addSample, train, act, ARCH } from '../src/clone.js';
 import { paramCount } from '../src/mlp.js';
 import { makeCar, stepCar } from '../src/car.js';
 import { makeTracker, features } from '../src/sensors.js';
+import { styleMatch } from '../src/game.js';
 
 const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8];
 const TEST_ROUTES = 8;
@@ -23,7 +24,8 @@ function demo(personaKey, seed) {
   const city = makeCity(100 + seed), r = rng(seed);
   const route = randomRoute(city, r, { i: 0, j: r.int(6) }, 5400);
   const rec = [];
-  driveRoute(city, route, personaPilot(PERSONAS[personaKey], rng(seed)), { maxT: 30, record: rec });
+  const run = driveRoute(city, route, personaPilot(PERSONAS[personaKey], rng(seed)), { maxT: 30, record: rec });
+  rec.city = city; rec.route = route; rec.run = run;
   return rec;
 }
 
@@ -33,12 +35,13 @@ function testRoutes(seed) {
 }
 
 function bench(city, routes, pilotFor) {
-  const out = { done: 0, n: 0, speed: 0, hard: 0, flips: 0, time: 0 };
+  const out = { done: 0, n: 0, speed: 0, hard: 0, flips: 0, time: 0, stuck: 0, timeout: 0 };
   routes.forEach((p, i) => {
     const res = driveRoute(city, p, pilotFor(i), { maxT: 40 });
     out.done += res.done; out.n++; out.speed += res.meanSpeed; out.hard += res.hardHits; out.flips += res.flipsPerSec; out.time += res.time;
+    if (!res.done) res.stuck ? out.stuck++ : out.timeout++;
   });
-  return { completion: out.done / out.n, done: out.done, n: out.n, meanSpeed: out.speed / out.n, hardHitsPerRoute: out.hard / out.n, steerFlipsPerSec: out.flips / out.n };
+  return { completion: out.done / out.n, done: out.done, n: out.n, meanSpeed: out.speed / out.n, hardHitsPerRoute: out.hard / out.n, steerFlipsPerSec: out.flips / out.n, stuck: out.stuck, timeout: out.timeout };
 }
 
 const clonePilot = (b) => () => (car, t, c, f) => act(b, f);
@@ -46,7 +49,7 @@ const clonePilot = (b) => () => (car, t, c, f) => act(b, f);
 // DAgger-style session: the clone drives; whenever it drifts (lateral > 22 px), hits a wall, or slows
 // to a crawl, the corrector "grabs the wheel" for 1.5 s and those frames are recorded. 20 s of wheel time.
 // Same rule as the game: each time the corrector lets go, the crew retrains for 8 passes (the game also caps that
-// at 90 ms of wall time; here there is no time cap so the run is deterministic).
+// into 5 ms slices across frames; here it runs in one go so the result is deterministic).
 function correct(brain, correctorKey, seed, wheelSeconds = 20) {
   const city = makeCity(500 + seed), r = rng(seed + 77), corrector = personaPilot(PERSONAS[correctorKey], rng(seed + 3));
   let wheel = 0, frames = 0, guard = 0, pending = 0, retrains = 0, ms = 0;
@@ -81,7 +84,7 @@ function styleOf(b) { return [b.meanSpeed / 270, Math.min(1, b.hardHitsPerRoute 
 const dist = (a, b) => Math.hypot(...a.map((x, i) => x - b[i]));
 
 const rows = [], trainMs = [], ident = { hit: 0, n: 0, matrix: {} };
-const teacherStyle = {};
+const teacherStyle = {}, mirror = { hit: 0, n: 0, own: [], other: [] };
 for (const k of KEYS) ident.matrix[k] = Object.fromEntries(KEYS.map((j) => [j, 0]));
 const follower = { done: 0, n: 0 };
 const dag = [];
@@ -89,9 +92,10 @@ for (const seed of SEEDS) {
   const { city, routes } = testRoutes(seed);
   const fb = bench(city, routes, () => followerPilot());
   follower.done += fb.done; follower.n += fb.n;
-  const perSeed = {};
+  const perSeed = {}, demos = {}, mirrorClone = {};
   for (const k of KEYS) {
     const rec = demo(k, seed);
+    demos[k] = rec;
     const brain = makeBrain(7 + seed);
     rec.forEach((s) => addSample(brain, s.f, s.steer, s.throttle));
     const tr = train(brain, { epochs: 60, budgetMs: 1e9, now });
@@ -99,6 +103,9 @@ for (const seed of SEEDS) {
     const teacher = bench(city, routes, (i) => personaPilot(PERSONAS[k], rng(1000 + i)));
     const clone = bench(city, routes, clonePilot(brain));
     perSeed[k] = { teacher, clone };
+    // the in-game mirror check: the clone drives the audition route for 30 s with no police
+    const mc = driveRoute(rec.city, rec.route, (car, t, c, f) => act(brain, f), { maxT: 30, stuckT: 31 });
+    mirrorClone[k] = { avgSpeed: mc.meanSpeed, topSpeed: mc.topSpeed, covered: 100 * mc.progress };
     rows.push({ seed, persona: k, demoFrames: rec.length, finalLoss: +tr.curve.at(-1).toFixed(4), trainMs: +tr.ms.toFixed(0), teacher, clone });
     if (k === 'hothead') {
       const before = clone;
@@ -114,6 +121,13 @@ for (const seed of SEEDS) {
     }
   }
   for (const k of KEYS) (teacherStyle[k] ||= []).push(styleOf(perSeed[k].teacher));
+  // does the style-match % rank the clone's own teacher first? (all three teachers drove the same audition route)
+  const lap = (j) => ({ avgSpeed: demos[j].run.meanSpeed, topSpeed: demos[j].run.topSpeed, covered: 100 * demos[j].run.progress });
+  for (const k of KEYS) {
+    const m = Object.fromEntries(KEYS.map((j) => [j, styleMatch(lap(j), mirrorClone[k])]));
+    mirror.own.push(m[k]); KEYS.filter((j) => j !== k).forEach((j) => mirror.other.push(m[j]));
+    mirror.n++; if (KEYS.every((j) => j === k || m[k] > m[j])) mirror.hit++;
+  }
   // identification: which teacher (same seed, same streets) is this clone's style closest to?
   for (const k of KEYS) {
     const cs = styleOf(perSeed[k].clone);
@@ -135,6 +149,8 @@ const result = {
   setup: { seeds: SEEDS, testRoutesPerSeed: TEST_ROUTES, demoSeconds: 30, net: ARCH, params: paramCount(makeBrain(1).net), epochs: 60, mirrorAugmentation: true, note: 'Stand-in players are scripted keyboard personas, not people. Test streets come from city seeds never used for training.' },
   summary,
   followerCompletion: follower.done / follower.n,
+  mirrorCheck: { ownTeacherRankedFirst: mirror.hit, n: mirror.n, meanOwn: mean(mirror.own), meanOther: mean(mirror.other) },
+  failures: Object.fromEntries(KEYS.map((k) => [k, ['teacher', 'clone'].map((who) => rows.filter((r) => r.persona === k).reduce((s, r) => ({ stuck: s.stuck + r[who].stuck, timeout: s.timeout + r[who].timeout, n: s.n + r[who].n }), { stuck: 0, timeout: 0, n: 0 }))])),
   identification: { accuracy: ident.hit / ident.n, hit: ident.hit, n: ident.n, chance: 1 / KEYS.length, matrix: ident.matrix },
   dagger: { seeds: dag.length, beforeCompletion: mean(dag.map((d) => d.before)), afterCompletion: mean(dag.map((d) => d.after)), beforeHardHits: mean(dag.map((d) => d.beforeHard)), afterHardHits: mean(dag.map((d) => d.afterHard)), beforeSpeed: mean(dag.map((d) => d.beforeSpeed)), afterSpeed: mean(dag.map((d) => d.afterSpeed)), noReplaceCompletion: mean(dag.map((d) => d.noReplaceCompletion)), noReplaceHardHits: mean(dag.map((d) => d.noReplaceHard)), noReplaceSpeed: mean(dag.map((d) => d.noReplaceSpeed)), meanRetrains: mean(dag.map((d) => d.retrains)), meanFrames: mean(dag.map((d) => d.frames)), meanRetrainMs: mean(dag.map((d) => d.retrainMs)), perSeed: dag },
   trainMs: { median: sorted[Math.floor(sorted.length / 2)], max: sorted.at(-1), runtime: `node ${process.version}` },
@@ -154,6 +170,8 @@ const md = [
   '',
   `Hand-tuned waypoint follower (baseline) finishes ${pct(result.followerCompletion)} of the same routes, and drives the same way whoever is playing.`,
   '',
+  `Mirror check (the in-game style-match %): the clone's own teacher scores highest in ${result.mirrorCheck.ownTeacherRankedFirst}/${result.mirrorCheck.n} cases; mean ${result.mirrorCheck.meanOwn.toFixed(0)}% for the own teacher vs ${result.mirrorCheck.meanOther.toFixed(0)}% for the other two.`,
+  `Unfinished routes (stuck = stopped for 3 s, timeout = still driving at 40 s), teacher / clone: ${KEYS.map((k) => `${PERSONAS[k].name} ${result.failures[k][0].stuck}+${result.failures[k][0].timeout} / ${result.failures[k][1].stuck}+${result.failures[k][1].timeout}`).join(', ')} (of 64).`,
   `Style identification: each clone's (speed, crash rate, steering changes) is closest to its own teacher in ${result.identification.hit}/${result.identification.n} cases (${pct(result.identification.accuracy)}; chance ${pct(result.identification.chance)}).`,
   '',
   `DAgger ("grab the wheel"): reckless Hothead crews, then ${result.dagger.meanFrames.toFixed(0)} correction frames (20 s) from a careful driver → finish rate ${pct(result.dagger.beforeCompletion)} → ${pct(result.dagger.afterCompletion)}, hard crashes/route ${result.dagger.beforeHardHits.toFixed(2)} → ${result.dagger.afterHardHits.toFixed(2)}, speed ${result.dagger.beforeSpeed.toFixed(0)} → ${result.dagger.afterSpeed.toFixed(0)}. ${result.dagger.meanRetrains.toFixed(1)} hand-backs, each retraining 8 passes (mean ${result.dagger.meanRetrainMs.toFixed(0)} ms). Per seed, finish rate after: ${result.dagger.perSeed.map((d) => pct(d.after)).join(' ')}.`,

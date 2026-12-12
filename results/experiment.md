@@ -10,10 +10,12 @@ Stand-in players: three scripted keyboard personas (not people). 8 seeds × 8 te
 
 Hand-tuned waypoint follower (baseline) finishes 100% of the same routes, and drives the same way whoever is playing.
 
+Mirror check (the in-game style-match %): the clone's own teacher scores highest in 21/24 cases; mean 87% for the own teacher vs 69% for the other two.
+Unfinished routes (stuck = stopped for 3 s, timeout = still driving at 40 s), teacher / clone: Careful 0+0 / 0+0, Hothead 29+0 / 23+0, Sloppy 12+0 / 24+0 (of 64).
 Style identification: each clone's (speed, crash rate, steering changes) is closest to its own teacher in 19/24 cases (79%; chance 33%).
 
-DAgger ("grab the wheel"): reckless Hothead crews, then 399 correction frames (20 s) from a careful driver → finish rate 64% → 92%, hard crashes/route 0.89 → 0.05, speed 169 → 131. 13.0 hand-backs, each retraining 8 passes (mean 78 ms). Per seed, finish rate after: 100% 75% 100% 100% 88% 75% 100% 100%.
+DAgger ("grab the wheel"): reckless Hothead crews, then 399 correction frames (20 s) from a careful driver → finish rate 64% → 92%, hard crashes/route 0.89 → 0.05, speed 169 → 131. 13.0 hand-backs, each retraining 8 passes (mean 91 ms). Per seed, finish rate after: 100% 75% 100% 100% 88% 75% 100% 100%.
 
 Ablation, same corrections without habit replacement: finish rate 83%, hard crashes/route 0.28, speed 133.
 
-Training 60 epochs on a 30-second lap: median 331 ms, max 346 ms (node v24.18.0, one thread).
+Training 60 epochs on a 30-second lap: median 376 ms, max 422 ms (node v24.18.0, one thread).

@@ -33,8 +33,6 @@ export function addSample(brain, f, steer, throttle, source = 'demo') {
   }
 }
 
-// Train for a fixed number of epochs (or a time budget in ms, whichever ends first).
-// Returns the per-epoch loss curve so the game can draw it while it trains.
 // A correction overwrites the old habit it contradicts: the nearest old demo frame (in feature space,
 // within REPLACE_RADIUS) is dropped, so "brake here" is not averaged with "floor it here" into a crawl.
 function push(brain, x, y, source) {
@@ -53,6 +51,8 @@ function push(brain, x, y, source) {
   brain.data.push({ x, y, source });
 }
 
+// Train for a fixed number of epochs (or a time budget in ms, whichever ends first).
+// Returns the per-epoch loss curve so the game can draw it while it trains.
 export function train(brain, { epochs = 40, batch = 32, lr = 0.008, budgetMs = 900, now = defaultNow } = {}) {
   const job = startTraining(brain, { epochs, batch, lr });
   trainSlice(brain, job, { budgetMs, now });
