@@ -1,0 +1,53 @@
+{
+ "when": "2026-12-12T18:05:13.461Z",
+ "browser": "159.0.8154.58",
+ "firstFrameMs": 100,
+ "frameTimes": {
+  "frames": 4769,
+  "medianMs": 16.69999999999709,
+  "p95Ms": 16.799999999995634,
+  "p99Ms": 16.80000000000291,
+  "worstMs": 100,
+  "retrain": {
+   "curve": [
+    0.4277901926182108,
+    0.40711991815061993,
+    0.40382608718016283,
+    0.39959416436439565,
+    0.39573894597726733,
+    0.3886071633716223,
+    0.3732580033499383
+   ],
+   "ms": 90.1999999997206,
+   "samples": 1802,
+   "added": 281,
+   "at": 80.48333333333005
+  }
+ },
+ "run1": {
+  "cash": 88917,
+  "delivered": 4,
+  "busted": 0,
+  "crashes": 0,
+  "unsticks": 0,
+  "corrections": 0,
+  "generation": 20,
+  "heat": 1,
+  "run": 1,
+  "time": 21
+ },
+ "run2": {
+  "cash": 109985,
+  "delivered": 4,
+  "busted": 0,
+  "crashes": 0,
+  "unsticks": 1,
+  "corrections": 313,
+  "generation": 22,
+  "heat": 2,
+  "run": 2,
+  "time": 22
+ },
+ "savedCrew": true,
+ "errors": []
+}

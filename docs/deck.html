@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Copycat Crew — pitch deck</title>
+<style>
+  @font-face { font-family: Geologica; src: url(../assets/fonts/Geologica.ttf) format("truetype"); font-weight: 100 900; }
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #05040a; }
+  body { font-family: Geologica, system-ui, sans-serif; color: #efeaff; }
+  .s { width: 1280px; height: 720px; position: relative; overflow: hidden; page-break-after: always; break-after: page;
+       background: radial-gradient(ellipse at 80% 0%, #2a0f3d 0%, #0b0716 55%, #05040a 100%); padding: 64px 72px; }
+  .k { font: 700 15px Menlo, monospace; letter-spacing: .14em; color: #ff3df2; text-transform: uppercase; }
+  h1 { font-size: 54px; line-height: 1.05; margin: 14px 0 26px; font-weight: 800; letter-spacing: -0.01em; }
+  h2 { font-size: 26px; margin: 0 0 10px; font-weight: 700; }
+  p, li { font-size: 22px; line-height: 1.45; color: #d6cfee; }
+  ul { margin: 0; padding-left: 26px; }
+  li { margin-bottom: 10px; }
+  .mono { font-family: Menlo, monospace; }
+  .cy { color: #2ef2ff; } .mg { color: #ff3df2; } .ye { color: #ffe14d; } .gr { color: #7dff6b; }
+  table { border-collapse: collapse; width: 100%; font-size: 19px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.12); text-align: left; }
+  th { color: #a99fc9; font-weight: 600; font-size: 16px; }
+  td.n { font-family: Menlo, monospace; text-align: right; }
+  .row { display: flex; gap: 22px; }
+  .card { background: rgba(10,8,24,.75); border: 1px solid rgba(255,61,242,.3); border-radius: 14px; padding: 20px 22px; }
+  .big { font: 800 52px Menlo, monospace; line-height: 1.1; }
+  .foot { position: absolute; left: 72px; bottom: 34px; font: 14px Menlo, monospace; color: #7d749b; }
+  img.shot { width: 100%; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); display: block; }
+  .cap { font: 700 16px Menlo, monospace; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<section class="s" style="padding:0;background:#05040a">
+  <img src="../assets/cover.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,4,10,.92) 0%,rgba(5,4,10,.55) 48%,rgba(5,4,10,0) 75%)"></div>
+  <div style="position:absolute;left:72px;top:150px;width:640px">
+    <div class="k">Ultimate AI Game Hackathon · solo entry</div>
+    <h1 style="font-size:88px;margin:18px 0 22px;white-space:nowrap;text-shadow:0 0 34px #ff3df2">Copycat Crew</h1>
+    <p style="font-size:26px;color:#fff">Drive for 30 seconds. A small neural net learns how you drive, inside your browser tab. Then four copies of you run the getaway, bad habits included.</p>
+    <p class="mono cy" style="font-size:20px;margin-top:26px">▶ realcdh.github.io/copycat-crew</p>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">The loop</div>
+  <h1>Teach the crew, then grab the wheel</h1>
+  <div class="row">
+    <div style="flex:1"><img class="shot" src="../results/shots/2_audition.png"><div class="cap">1 · AUDITION</div><p style="font-size:17px">You drive for 30 s. Every 3rd frame is recorded.</p></div>
+    <div style="flex:1"><img class="shot" src="../results/shots/3_training.png"><div class="cap mg">2 · COPYING YOU</div><p style="font-size:17px">A net trains on your frames, live. Then the clone drives your route and its numbers sit next to yours.</p></div>
+    <div style="flex:1"><img class="shot" src="../results/shots/4_heist.png"><div class="cap cy">3 · HEIST</div><p style="font-size:17px">Four clones drive on your net. Press 1–4 and steer to grab one.</p></div>
+    <div style="flex:1"><img class="shot" src="../results/shots/5_results.png"><div class="cap gr">4 · ONE MORE RUN</div><p style="font-size:17px">Same crew, now retrained on your corrections. More heat.</p></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">Gameplay</div>
+  <h1>Your crew is your mirror</h1>
+  <ul style="width:1050px">
+    <li>Clip corners and four cars clip corners. Brake late and four cars brake late. When a clone gets busted, you are usually looking at one of your own habits.</li>
+    <li>The fix is to drive it yourself. Steer a clone out of trouble and let go; the crew re-learns from those seconds in about a tenth of a second, and the other three clones change too.</li>
+    <li>The trained crew stays for the next job, with one more cop each run. It is saved in the browser, so C on the title screen brings it back tomorrow.</li>
+    <li>A run is a 30-second audition and a 70-second heist. Enter starts another run, R teaches a fresh crew.</li>
+  </ul>
+</section>
+
+<section class="s">
+  <div class="k">Use of AI · in the game</div>
+  <h1>A net that learns <span class="mg">you</span>, on your CPU</h1>
+  <div class="row">
+    <div class="card" style="flex:1.05">
+      <h2>What it sees → what it does</h2>
+      <p style="font-size:19px"><span class="cy">16 inputs</span>: 7 distance rays, speed, near and far route direction, lane offset and the nearest police car</p>
+      <p class="mono" style="font-size:24px;margin:14px 0">16 → 24 → 24 → 2</p>
+      <p style="font-size:19px"><span class="ye">2 outputs</span>: steer, gas. 1,058 weights, tanh. The Adam update is written by hand, with no library and no download.</p>
+      <p style="font-size:19px">Training never calls a server and never needs an API key. Nobody pays per call.</p>
+    </div>
+    <div class="card" style="flex:1.3">
+      <table>
+        <tr><th>Technique</th><th>Why it is there</th></tr>
+        <tr><td class="mg">Behaviour cloning</td><td>learns steer and gas from your 30-second lap</td></tr>
+        <tr><td class="cy">Mirror augmentation</td><td>a lap with only left turns still teaches right turns</td></tr>
+        <tr><td class="ye">DAgger-style corrections</td><td>your wheel-grabs label the states the clone itself reached</td></tr>
+        <tr><td class="gr">Habit replacement</td><td>a correction deletes the nearest old audition frame, so a new "brake" is not averaged with an old "floor it"</td></tr>
+      </table>
+      <p style="font-size:16px;margin-top:12px;color:#a99fc9">The police are plain scripts, on purpose: the only thing that learns is your crew.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">Use of AI · measured</div>
+  <h1>Does the clone drive like its teacher?</h1>
+  <table style="width:1136px">
+    <tr><th>Stand-in player (scripted)</th><th>Teacher finishes</th><th>Clone finishes</th><th>Teacher speed</th><th>Clone speed</th><th>Teacher crashes / route</th><th>Clone crashes / route</th></tr>
+    <tr><td>Careful</td><td class="n">100%</td><td class="n">100%</td><td class="n">114</td><td class="n">115</td><td class="n">0.00</td><td class="n">0.00</td></tr>
+    <tr><td>Hothead</td><td class="n">55%</td><td class="n">64%</td><td class="n">164</td><td class="n">169</td><td class="n">0.44</td><td class="n">0.89</td></tr>
+    <tr><td>Sloppy</td><td class="n">81%</td><td class="n">63%</td><td class="n">144</td><td class="n">130</td><td class="n">0.03</td><td class="n">0.00</td></tr>
+  </table>
+  <div class="row" style="margin-top:26px">
+    <div class="card" style="flex:1"><div class="big cy">19/24</div><p style="font-size:18px">clones sit closest to their own teacher by speed, crash rate and steering (79%; chance 33%)</p></div>
+    <div class="card" style="flex:1.6"><p style="font-size:18px;margin:0">8 seeds × 8 routes per player, on a city the clone never saw. Keyboard-style on/off inputs. A hand-tuned waypoint follower finishes 100%, but it drives the same way for everyone: it proves the routes are drivable and copies nobody. <span class="mono">npm run experiment</span> reproduces every number.</p></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">Use of AI · measured</div>
+  <h1>Grabbing the wheel fixes a reckless crew</h1>
+  <div class="row" style="margin-top:10px">
+    <div class="card" style="flex:1"><p style="margin:0 0 8px">hard crashes per route</p><div class="big"><span class="mg">0.89</span> → <span class="gr">0.05</span></div></div>
+    <div class="card" style="flex:1"><p style="margin:0 0 8px">routes finished</p><div class="big"><span class="mg">64%</span> → <span class="gr">92%</span></div></div>
+    <div class="card" style="flex:1"><p style="margin:0 0 8px">mean speed</p><div class="big"><span class="mg">169</span> → <span class="cy">131</span></div></div>
+  </div>
+  <p style="margin-top:30px;width:1100px">Setup: 8 Hothead crews, then 20 s of corrections (399 frames) from the Careful driver. Same rule as the game: 8 retraining passes at every hand-back (13 on average). All 8 seeds ended between 75% and 100%. Without habit replacement the same corrections reach only 83% and 0.28 crashes per route, because old fast frames and new careful ones get averaged. <code>npm run experiment</code> prints both.</p>
+</section>
+
+<section class="s">
+  <div class="k">Technical execution</div>
+  <h1>Plays in the first second, holds 60 fps</h1>
+  <div class="row">
+    <div class="card" style="flex:1"><div class="big cy">≤ 0.2 s</div><p style="font-size:18px">navigation to first frame in headless Chrome. No loading screen. The page is under 0.7 MB.</p></div>
+    <div class="card" style="flex:1"><div class="big gr">16.7 ms</div><p style="font-size:18px">median frame time (p95 16.8 ms) over 4,769 frames, during a scripted run with two heists</p></div>
+    <div class="card" style="flex:1"><div class="big ye">12 / 12</div><p style="font-size:18px">Node tests: connected cities, wall collision, MLP on XOR, mirror, replacement, corrupt save, deterministic full loop</p></div>
+  </div>
+  <ul style="margin-top:28px">
+    <li>Fixed 60 Hz simulation step, so physics and learning behave the same on fast and slow screens.</li>
+    <li>One seed plus one key log replays a run exactly. The tests check this with two identical runs.</li>
+    <li>The hand-back retrain stops at a 90 ms budget, checked after every batch (90 ms measured).</li>
+  </ul>
+</section>
+
+<section class="s">
+  <div class="k">Architecture and code</div>
+  <h1>Logic never touches the DOM</h1>
+  <div class="row">
+    <div class="card mono" style="flex:1.2;font-size:16px;line-height:1.75">
+      <span class="cy">game.js</span> state machine — key state in, game state out<br>
+      <span class="mg">clone.js</span> crew brain · <span class="mg">mlp.js</span> backprop + Adam<br>
+      <span class="ye">sensors.js</span> 16 features · <span class="ye">car.js</span> one physics model<br>
+      city.js · police.js · rng.js<br>
+      <span class="gr">render.js</span> Canvas 2D · <span class="gr">audio.js</span> WebAudio synth<br>
+      main.js — keys → fixed step → draw, crew save<br>
+      tests/ · eval/experiment.mjs · tools/browser_check.mjs
+    </div>
+    <div style="flex:1">
+      <p>The browser, the tests and the experiment all call the same <span class="mono cy">step(game, keys)</span>, so the numbers measure the game people play.</p>
+      <p>No build step and no bundler. ES modules are served as they are. The only dependency is playwright-core, and it is used only for testing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="k">Use of AI · in the pipeline</div>
+  <h1>AI across the build</h1>
+  <table style="width:1136px">
+    <tr><th>Tool / model</th><th>What it did</th></tr>
+    <tr><td class="mg">Claude Code (Claude Opus 5.5)</td><td>wrote the simulation, network, training loop, renderer, synth audio, tests, experiment and docs with the developer</td></tr>
+    <tr><td class="cy">Claude Fable</td><td>generated six game concepts; Copycat Crew was one of them</td></tr>
+    <tr><td class="ye">Claude Opus 5.5 (blind)</td><td>scored the six concepts for novelty, fun and AI visibility; Copycat Crew ranked first (novelty 9/10, AI visibility 10/10)</td></tr>
+    <tr><td class="gr">Higgsfield · gpt_image_2_6</td><td>cover key art only (1 credit, 2026-12-13); logged in the README asset table</td></tr>
+    <tr><td>Scripted bots + headless Chrome</td><td>played the game for the tests, the measurements and this trailer's capture</td></tr>
+  </table>
+  <p style="margin-top:22px">Everything inside the game, art and sound included, is drawn or synthesised by code. There are no image or audio files in the game.</p>
+</section>
+
+<section class="s">
+  <div class="k">Limits and next</div>
+  <h1>What we haven't proven yet</h1>
+  <ul style="width:1100px">
+    <li>The stand-in players are <b>scripted bots</b>. We have not yet measured how well clones copy real people.</li>
+    <li>Sloppy clones finish fewer routes than their teacher (63% vs 81%), and corrected crews still fail about 30% of routes.</li>
+    <li>Keyboard only. Gamepad and touch are not done yet.</li>
+  </ul>
+  <h2 style="margin-top:34px" class="cy">Next</h2>
+  <ul style="width:1100px">
+    <li>A playtest page that logs (with consent) clone-vs-player style for real players</li>
+    <li>Crew codes: share your trained crew as a short string and race a friend's copy of themselves</li>
+  </ul>
+  <div class="foot">github.com/realcdh/copycat-crew · MIT · play: realcdh.github.io/copycat-crew</div>
+</section>
+
+</body>
+</html>

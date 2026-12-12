@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copycat Crew — four copies of you run the getaway</title>
+<meta name="description" content="Drive for 30 seconds. A tiny neural net learns how you drive, right in your browser. Then four copies of you run the getaway.">
+<meta property="og:image" content="assets/cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%23ff3df2%22/%3E%3Crect x=%224%22 y=%225%22 width=%228%22 height=%226%22 rx=%222%22 fill=%22%23120a1e%22/%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: Geologica; src: url(assets/fonts/Geologica.ttf) format("truetype"); font-weight: 100 900; font-display: swap; }
+  html, body { margin: 0; height: 100%; background: #05040a; overflow: hidden; }
+  body { display: grid; place-items: center; font-family: Geologica, system-ui, sans-serif; }
+  canvas { display: block; image-rendering: auto; outline: none; }
+  #touch { position: fixed; bottom: 8px; left: 0; right: 0; text-align: center; color: #8f86ad; font: 12px Menlo, monospace; display: none; }
+  @media (pointer: coarse) { #touch { display: block; } }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720" tabindex="0" aria-label="Copycat Crew game canvas"></canvas>
+<div id="touch">Copycat Crew is played with a keyboard (arrow keys or WASD).</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

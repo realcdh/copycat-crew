@@ -1,0 +1,16 @@
+{
+  "name": "copycat-crew",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Drive for 30 seconds. A tiny neural net learns your driving in your browser. Four copies of you run the heist.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "experiment": "node eval/experiment.mjs",
+    "serve": "python3 -m http.server 8137"
+  },
+  "devDependencies": {
+    "playwright-core": "1.57.0"
+  }
+}
