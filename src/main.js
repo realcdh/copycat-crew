@@ -32,10 +32,23 @@ addEventListener('keyup', (e) => { if (MAP[e.code]) held.delete(MAP[e.code]); })
 addEventListener('blur', () => { held.clear(); if (g.phase === 'audition' || g.phase === 'heist') paused = true; });
 addEventListener('pointerdown', () => { if (paused) { paused = false; last = performance.now(); } });
 // automation hook for the recorded demo and the browser test: window.__copycat.press('left', true)
-window.__copycat = { g, press: (k, on) => (on ? held.add(k) : held.delete(k)), tap: (k) => edges.add(k), stats: { frames: 0, slow: 0, worst: 0, ft: [] } };
+window.__copycat = { g, press: (k, on) => (on ? held.add(k) : held.delete(k)), tap: (k) => edges.add(k), stats: { frames: 0, slow: 0, worst: 0, ft: [], slowLog: [] } };
+
+// Gamepad (standard mapping): left stick or d-pad steers, RT/A gas, LT/B brake, Start = Enter, LB/RB cycle clones.
+const padPrev = {};
+function pad() {
+  const p = navigator.getGamepads ? [...navigator.getGamepads()].find((x) => x && x.connected) : null;
+  if (!p) return null;
+  const b = (i) => !!(p.buttons[i] && p.buttons[i].pressed), ax = p.axes[0] || 0;
+  const edge = (i, name) => { if (b(i) && !padPrev[i]) { audio.start(); if (paused) paused = false; edges.add(name); } padPrev[i] = b(i); };
+  edge(9, 'enter'); edge(4, 'cycle'); edge(5, 'cycle'); edge(3, 'reaudition'); edge(2, 'continue');
+  if (g.phase === 'title' || g.phase === 'results') edge(0, 'enter');
+  return { up: b(7) || b(0), down: b(6) || b(1), left: ax < -0.35 || b(14), right: ax > 0.35 || b(15) };
+}
 
 function input() {
-  const inp = { up: held.has('up'), down: held.has('down'), left: held.has('left'), right: held.has('right') };
+  const gp = pad() || {};
+  const inp = { up: held.has('up') || !!gp.up, down: held.has('down') || !!gp.down, left: held.has('left') || !!gp.left, right: held.has('right') || !!gp.right };
   if (edges.has('enter')) inp.enter = true;
   if (edges.has('reaudition')) inp.reaudition = true;
   for (let i = 0; i < 4; i++) if (edges.has('focus' + i)) inp.focus = i;
@@ -51,9 +64,9 @@ let last = performance.now(), acc = 0;
 function frame(nowT) {
   requestAnimationFrame(frame);                         // scheduled first: one bad frame can never stop the loop
   if (paused) { draw(R, g, 0, true); last = nowT; return; }
-  const dt = Math.min(0.1, (nowT - last) / 1000);
+  const raw = (nowT - last) / 1000, dt = Math.min(0.1, raw);
   const st = window.__copycat.stats;
-  st.frames++; if (dt > 1 / 45) st.slow++; st.worst = Math.max(st.worst, dt); if (st.ft.length < 20000) st.ft.push(dt);
+  st.frames++; if (dt > 1 / 45) st.slow++; st.worst = Math.max(st.worst, dt); if (st.ft.length < 20000) st.ft.push(raw); if (raw > 0.025 && st.slowLog.length < 200) st.slowLog.push([Math.round(raw * 1000), g.phase]);
   last = nowT; acc += dt;
   let n = 0;
   while (acc >= DT && n++ < 6) {
@@ -78,7 +91,7 @@ function onEvent(e) {
   if (e.type === 'takeover') { audio.blip('grab'); pushFeed(R, `you grabbed crew ${e.id}'s wheel`, '#ffffff'); }
   if (e.type === 'saveError') { try { localStorage.removeItem(STORE); } catch { /* blocked */ } }
   if (e.type === 'mirror') audio.blip('safe');
-  if (e.type === 'retrain') { audio.blip('learn'); pushFeed(R, `crew re-learned: +${e.added} frames in ${e.ms.toFixed(0)} ms`, '#2ef2ff'); }
+  if (e.type === 'retrain') { audio.blip('learn'); pushFeed(R, `crew re-learned: +${e.added} frames, ${e.passes} passes over ${e.frames} frames of play`, '#2ef2ff'); }
 }
 
 function persist() {

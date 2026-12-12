@@ -8,7 +8,7 @@
 import { makeCity, randomRoute } from './city.js';
 import { makeCar, stepCar } from './car.js';
 import { makeTracker, features } from './sensors.js';
-import { makeBrain, addSample, train, act, loadBrain } from './clone.js';
+import { makeBrain, addSample, train, act, loadBrain, startTraining as startJob, trainSlice, finishTraining } from './clone.js';
 import { driveRoute } from './drive.js';
 import { makeCop, stepCop, checkBusts, nearestNode } from './police.js';
 import { rng } from './rng.js';
@@ -18,6 +18,8 @@ export const HEIST_SECONDS = 70;
 export const DT = 1 / 60;
 const SAMPLE_EVERY = 3;
 const HANDBACK_SECONDS = 0.9;
+const RETRAIN_PASSES = 8;
+const SLICE_MS = 5;                                    // per-frame share of a hand-back retrain (a frame is 16.7 ms)
 const BAG = 25000;
 const MIRROR_HOLD = 4.5;                                // seconds the you-vs-clone card stays up before the heist
 export const CREW_COLORS = ['#ff3df2', '#2ef2ff', '#ffe14d', '#7dff6b'];
@@ -45,6 +47,7 @@ export function step(g, input) {
   if (g.phase === 'heist') return stepHeist(g, input);
   if (g.phase === 'results') {
     g.phaseT += DT;
+    stepRetrain(g);
     if (g.phaseT < 0.8) return g;                        // a key still held from the heist does not skip the results
     if (input.enter) startHeist(g);
     else if (input.reaudition) { g.brain = makeBrain(g.brain.seed + 1); g.run = 0; g.heat = 1; startAudition(g); }
@@ -107,7 +110,7 @@ function stepTraining(g) {
   g.phaseT += DT;
   const L = g.trainLog;
   if (L.epochsDone < L.target) {                       // 3 epochs per frame so the curve is drawn as it learns
-    const res = train(g.brain, { epochs: 3, budgetMs: 40, now: g.now });
+    const res = train(g.brain, { epochs: 3, budgetMs: 10, now: g.now });
     L.curve.push(...res.curve); L.epochsDone += res.curve.length; L.ms += res.ms;
   } else if (!g.mirror) {
     g.mirror = mirrorCheck(g); g.mirror.at = g.phaseT;
@@ -182,7 +185,7 @@ function stepHeist(g, input) {
       if (g.frame % SAMPLE_EVERY === 0) { addSample(g.brain, f, k.steer, k.throttle, 'fix'); g.corrections++; g.dirty++; }
     } else if (c.driver === 'you') {
       c.idle += DT; c.steer = 0; c.throttle = 0;
-      if (c.idle > HANDBACK_SECONDS) { c.driver = 'ai'; retrain(g); }
+      if (c.idle > HANDBACK_SECONDS) { c.driver = 'ai'; retrain(g); }   // corrections made while a job runs wait for the next one
     } else if (c.unstick > 0) {
       c.unstick -= DT; c.steer = 0.6; c.throttle = -1;     // safety reflex: back out of a wall (counted, shown)
     } else {
@@ -199,6 +202,8 @@ function stepHeist(g, input) {
       g.events.push({ type: 'safe', id: c.id, cash: bonus });
     }
   }
+  stepRetrain(g);
+  if (!g.job && g.dirty && !g.crew.some((c) => c.driver === 'you')) retrain(g);
   for (const p of g.cops) stepCop(p, g.city, g.crew.filter((c) => g.phaseT >= c.delay), DT, g.r, g.phaseT > 2.5, copSpeed(g.heat));
   for (const c of checkBusts(g.crew, g.cops, DT)) g.events.push({ type: 'busted', id: c.id });
   for (const c of g.crew) if ((c.busted || c.safe) && c.doneAt == null) c.doneAt = g.phaseT;
@@ -221,17 +226,27 @@ function replan(g, c) {
   c.tracker = makeTracker(c.path);
 }
 
+// A hand-back starts a retrain job that runs in ~5 ms slices over the next frames, so the game never stalls.
 export function retrain(g) {
-  if (!g.dirty) return null;
-  const res = train(g.brain, { epochs: 8, budgetMs: 90, now: g.now });
-  g.lastRetrain = { ...res, added: g.dirty, at: g.t };
+  if (!g.dirty || g.job) return null;
+  g.job = startJob(g.brain, { epochs: RETRAIN_PASSES });
+  g.job.added = g.dirty; g.job.frames = 0;
   g.dirty = 0;
+  return g.job;
+}
+
+function stepRetrain(g, budgetMs = SLICE_MS) {
+  const job = g.job;
+  if (!job) return;
+  job.frames++;
+  if (!trainSlice(g.brain, job, { budgetMs, now: g.now })) return;
+  g.lastRetrain = { ...finishTraining(g.brain, job), added: job.added, frames: job.frames, at: g.t };
+  g.job = null;
   g.events.push({ type: 'retrain', ...g.lastRetrain });
-  return res;
 }
 
 function endHeist(g) {
-  retrain(g);
+  if (g.dirty && !g.job) retrain(g);                     // keeps running in slices on the results screen
   g.best = Math.max(g.best, g.cash);
   g.result = {
     cash: g.cash, delivered: g.crew.filter((c) => c.safe).length, busted: g.crew.filter((c) => c.busted).length,

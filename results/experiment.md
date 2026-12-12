@@ -12,8 +12,8 @@ Hand-tuned waypoint follower (baseline) finishes 100% of the same routes, and dr
 
 Style identification: each clone's (speed, crash rate, steering changes) is closest to its own teacher in 19/24 cases (79%; chance 33%).
 
-DAgger ("grab the wheel"): reckless Hothead crews, then 399 correction frames (20 s) from a careful driver → finish rate 64% → 92%, hard crashes/route 0.89 → 0.05, speed 169 → 131. 13.0 hand-backs, each retraining 8 passes (mean 77 ms). Per seed, finish rate after: 100% 75% 100% 100% 88% 75% 100% 100%.
+DAgger ("grab the wheel"): reckless Hothead crews, then 399 correction frames (20 s) from a careful driver → finish rate 64% → 92%, hard crashes/route 0.89 → 0.05, speed 169 → 131. 13.0 hand-backs, each retraining 8 passes (mean 78 ms). Per seed, finish rate after: 100% 75% 100% 100% 88% 75% 100% 100%.
 
 Ablation, same corrections without habit replacement: finish rate 83%, hard crashes/route 0.28, speed 133.
 
-Training 60 epochs on a 30-second lap: median 320 ms, max 328 ms (node v24.18.0, one thread).
+Training 60 epochs on a 30-second lap: median 331 ms, max 346 ms (node v24.18.0, one thread).

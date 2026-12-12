@@ -63,8 +63,12 @@ mark('results');
 const r1 = await page.evaluate(() => window.__copycat.g.result);
 await page.waitForTimeout(4500);
 await page.keyboard.press('Enter');
+await page.waitForFunction(() => window.__copycat.g.phase === 'heist', null, { timeout: 10000 });
 mark('run2');
-await page.waitForTimeout(6000);
+await page.waitForFunction(() => window.__copycat.g.phase === 'results', null, { timeout: 90000 });
+mark('results2');
+const r2 = await page.evaluate(() => window.__copycat.g.result);
+await page.waitForTimeout(3500);
 mark('end');
 await cdp.send('Page.stopScreencast');
 await ctx.close();
@@ -78,7 +82,7 @@ for (let i = 0; i < n; i++) {
   writeFileSync(`${dir}frames/${String(i).padStart(5, '0')}.jpg`, Buffer.from(frames[j].data, 'base64'));
 }
 const offset = start - (frames[0].t);
-writeFileSync(dir + 'timeline.json', JSON.stringify({ marks, result1: r1, screencastStartWall: start, frames: frames.length, outFrames: n }, null, 1));
+writeFileSync(dir + 'timeline.json', JSON.stringify({ marks, result1: r1, result2: r2, screencastStartWall: start, frames: frames.length, outFrames: n }, null, 1));
 await browser.close();
 server.close();
 console.log(JSON.stringify(r1));

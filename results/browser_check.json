@@ -1,52 +1,98 @@
 {
- "when": "2026-12-12T18:05:13.461Z",
+ "when": "2026-12-12T22:06:28.371Z",
  "browser": "159.0.8154.58",
- "firstFrameMs": 100,
+ "firstFrameMs": 422,
  "frameTimes": {
-  "frames": 4769,
+  "frames": 6267,
   "medianMs": 16.69999999999709,
-  "p95Ms": 16.799999999995634,
+  "p95Ms": 16.70000000001164,
   "p99Ms": 16.80000000000291,
-  "worstMs": 100,
-  "retrain": {
-   "curve": [
-    0.4277901926182108,
-    0.40711991815061993,
-    0.40382608718016283,
-    0.39959416436439565,
-    0.39573894597726733,
-    0.3886071633716223,
-    0.3732580033499383
+  "worstMs": 216.69999999999982,
+  "over25ms": 11,
+  "over50ms": 8,
+  "slowFrames": [
+   [
+    33,
+    "title"
    ],
-   "ms": 90.1999999997206,
-   "samples": 1802,
-   "added": 281,
-   "at": 80.48333333333005
-  }
+   [
+    350,
+    "title"
+   ],
+   [
+    117,
+    "title"
+   ],
+   [
+    67,
+    "title"
+   ],
+   [
+    67,
+    "title"
+   ],
+   [
+    67,
+    "title"
+   ],
+   [
+    33,
+    "title"
+   ],
+   [
+    133,
+    "audition"
+   ],
+   [
+    167,
+    "audition"
+   ],
+   [
+    217,
+    "audition"
+   ],
+   [
+    33,
+    "audition"
+   ],
+   [
+    50,
+    "audition"
+   ],
+   [
+    67,
+    "heist"
+   ],
+   [
+    83,
+    "heist"
+   ]
+  ],
+  "retrain": {}
  },
  "run1": {
-  "cash": 88917,
-  "delivered": 4,
-  "busted": 0,
+  "cash": 66527,
+  "delivered": 3,
+  "busted": 1,
   "crashes": 0,
-  "unsticks": 0,
+  "unsticks": 11,
   "corrections": 0,
-  "generation": 20,
+  "generation": 60,
   "heat": 1,
   "run": 1,
-  "time": 21
+  "time": 31.5
  },
  "run2": {
-  "cash": 109985,
-  "delivered": 4,
-  "busted": 0,
+  "cash": 0,
+  "delivered": 0,
+  "busted": 4,
   "crashes": 0,
-  "unsticks": 1,
-  "corrections": 313,
-  "generation": 22,
+  "unsticks": 16,
+  "corrections": 491,
+  "generation": 60,
   "heat": 2,
   "run": 2,
-  "time": 22
+  "time": 36
  },
  "savedCrew": true,
  "errors": []

@@ -54,25 +54,41 @@ function push(brain, x, y, source) {
 }
 
 export function train(brain, { epochs = 40, batch = 32, lr = 0.008, budgetMs = 900, now = defaultNow } = {}) {
-  const r = rng(brain.seed * 31 + brain.generation + 1), t0 = now(), curve = [];
-  // Corrections count 3× — they are the player's explicit "no, like this" on states the clone itself reached.
-  const idx = [];
-  brain.data.forEach((d, i) => { idx.push(i); if (d.source.startsWith('fix')) idx.push(i, i); });
-  for (let e = 0; e < epochs; e++) {
-    for (let i = idx.length - 1; i > 0; i--) { const j = r.int(i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
-    let sum = 0, nb = 0, over = false;
-    for (let s = 0; s < idx.length; s += batch) {
-      const part = idx.slice(s, s + batch), X = part.map((i) => brain.data[i].x), Y = part.map((i) => brain.data[i].y);
-      sum += trainBatch(brain.net, X, Y, { lr, weights: OUT_WEIGHTS });
-      nb++;
-      if (now() - t0 > budgetMs) { over = true; break; }   // the budget is checked per batch, so a big crew never stalls a frame
+  const job = startTraining(brain, { epochs, batch, lr });
+  trainSlice(brain, job, { budgetMs, now });
+  return finishTraining(brain, job);
+}
+
+// Resumable training, so the game can spread a retrain over several frames instead of stalling one.
+// Corrections count 3× — they are the player's explicit "no, like this" on states the clone itself reached.
+export function startTraining(brain, { epochs = 40, batch = 32, lr = 0.008 } = {}) {
+  const data = brain.data.slice(), idx = [];         // a snapshot: frames added while a job runs wait for the next job
+  data.forEach((d, i) => { idx.push(i); if (d.source.startsWith('fix')) idx.push(i, i); });
+  return { r: rng(brain.seed * 31 + brain.generation + 1), data, idx, epochs, batch, lr, epoch: 0, pos: 0, sum: 0, nb: 0, curve: [], ms: 0, done: !idx.length };
+}
+
+// Runs batches until the time budget is spent (checked after every batch) or the job is done.
+export function trainSlice(brain, job, { budgetMs = 900, now = defaultNow } = {}) {
+  const t0 = now(), { idx, batch, data } = job;
+  while (!job.done) {
+    if (job.pos === 0) for (let i = idx.length - 1; i > 0; i--) { const j = job.r.int(i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    const part = idx.slice(job.pos, job.pos + batch);
+    job.sum += trainBatch(brain.net, part.map((i) => data[i].x), part.map((i) => data[i].y), { lr: job.lr, weights: OUT_WEIGHTS });
+    job.nb++; job.pos += batch;
+    if (job.pos >= idx.length) {
+      job.curve.push(job.sum / job.nb); job.sum = 0; job.nb = 0; job.pos = 0;
+      if (++job.epoch >= job.epochs) job.done = true;
     }
-    curve.push(sum / Math.max(1, nb));
-    if (over) break;
+    if (now() - t0 > budgetMs) break;
   }
+  job.ms += now() - t0;
+  return job.done;
+}
+
+export function finishTraining(brain, job) {
   brain.generation++;
-  brain.losses.push(...curve);
-  return { curve, ms: now() - t0, samples: brain.data.length };
+  brain.losses.push(...job.curve);
+  return { curve: job.curve, ms: job.ms, samples: brain.data.length, passes: job.epoch };
 }
 
 // The player's keys are on/off; the net regresses their average, so both outputs are used as analog

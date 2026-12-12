@@ -52,7 +52,8 @@ await page.keyboard.press('Enter');
 await page.waitForTimeout(12000);
 await page.screenshot({ path: `${out}/2_audition.png` });
 await page.waitForFunction(() => window.__copycat.g.phase === 'training', null, { timeout: 40000 });
-await page.waitForTimeout(700);
+await page.waitForFunction(() => window.__copycat.g.mirror, null, { timeout: 20000 });
+await page.waitForTimeout(400);
 await page.screenshot({ path: `${out}/3_training.png` });
 await page.waitForFunction(() => window.__copycat.g.phase === 'heist', null, { timeout: 20000 });
 await page.waitForTimeout(6000);
@@ -69,7 +70,7 @@ await page.waitForFunction(() => window.__copycat.g.phase === 'results', null, {
 const run2 = await page.evaluate(() => window.__copycat.g.result);
 const stats = await page.evaluate(() => {
   const ft = window.__copycat.stats.ft.slice(30).sort((a, b) => a - b), q = (p) => ft[Math.floor(p * (ft.length - 1))] * 1000;
-  return { frames: ft.length, medianMs: q(0.5), p95Ms: q(0.95), p99Ms: q(0.99), worstMs: ft.at(-1) * 1000, retrain: window.__copycat.g.lastRetrain };
+  return { frames: ft.length, medianMs: q(0.5), p95Ms: q(0.95), p99Ms: q(0.99), worstMs: ft.at(-1) * 1000, over25ms: ft.filter((x) => x > 0.025).length, over50ms: ft.filter((x) => x > 0.05).length, slowFrames: window.__copycat.stats.slowLog, retrain: (({ curve, ...r }) => r)(window.__copycat.g.lastRetrain || {}) };
 });
 const saved = await page.evaluate(() => !!localStorage.getItem('copycat-crew-v1'));
 const res = { when: new Date().toISOString(), browser: await browser.version(), firstFrameMs, frameTimes: stats, run1, run2, savedCrew: saved, errors };

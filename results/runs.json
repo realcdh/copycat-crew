@@ -1,0 +1,102 @@
+{
+ "setup": {
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "runs": 5,
+  "note": "Scripted personas audition; \"with grabs\" = a scripted rescuer takes the wheel of the clone nearest a cop (within 170 px). Not people."
+ },
+ "curves": {
+  "hands-off": [
+   {
+    "run": 1,
+    "heat": 1,
+    "delivered": 2,
+    "busted": 2,
+    "cash": 43371,
+    "corrections": 0
+   },
+   {
+    "run": 2,
+    "heat": 2,
+    "delivered": 2.13,
+    "busted": 1.83,
+    "cash": 57824,
+    "corrections": 0
+   },
+   {
+    "run": 3,
+    "heat": 3,
+    "delivered": 1.92,
+    "busted": 2.04,
+    "cash": 62510,
+    "corrections": 0
+   },
+   {
+    "run": 4,
+    "heat": 4,
+    "delivered": 2.04,
+    "busted": 1.96,
+    "cash": 76251,
+    "corrections": 0
+   },
+   {
+    "run": 5,
+    "heat": 5,
+    "delivered": 2,
+    "busted": 2,
+    "cash": 86447,
+    "corrections": 0
+   }
+  ],
+  "with grabs": [
+   {
+    "run": 1,
+    "heat": 1,
+    "delivered": 1.83,
+    "busted": 2.17,
+    "cash": 38914,
+    "corrections": 265
+   },
+   {
+    "run": 2,
+    "heat": 2,
+    "delivered": 1.83,
+    "busted": 2.17,
+    "cash": 48672,
+    "corrections": 217
+   },
+   {
+    "run": 3,
+    "heat": 3,
+    "delivered": 2.08,
+    "busted": 1.92,
+    "cash": 66968,
+    "corrections": 171
+   },
+   {
+    "run": 4,
+    "heat": 4,
+    "delivered": 2.5,
+    "busted": 1.5,
+    "cash": 93171,
+    "corrections": 214
+   },
+   {
+    "run": 5,
+    "heat": 5,
+    "delivered": 2.17,
+    "busted": 1.83,
+    "cash": 92973,
+    "corrections": 191
+   }
+  ]
+ }
+}
